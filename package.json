@@ -1,0 +1,40 @@
+{
+  "name": "tradesmans-field-calculator-workspace",
+  "private": true,
+  "version": "0.0.0",
+  "packageManager": "npm@10.9.2",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "dev": "npm run dev --workspace @tfc/demo",
+    "lint": "eslint . --max-warnings=0",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspace tradesmans-field-calculator",
+    "test:e2e": "npm run test:e2e --workspace @tfc/demo",
+    "test:consumer": "node scripts/test-packed-consumer.mjs",
+    "audit:references": "node scripts/audit-references.mjs",
+    "audit:package": "node scripts/audit-package.mjs",
+    "audit:licenses": "node scripts/audit-licenses.mjs",
+    "audit:dependencies": "npm audit --omit=dev --audit-level=high",
+    "check": "npm run audit:references && npm run lint && npm run typecheck && npm test && npm run build && npm run audit:package && npm run audit:licenses"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.58.2",
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "eslint": "^10.8.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.3",
+    "globals": "^16.5.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.65.0"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  }
+}

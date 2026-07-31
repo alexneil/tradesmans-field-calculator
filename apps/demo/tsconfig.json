@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "baseUrl": ".",
+    "paths": {
+      "tradesmans-field-calculator": ["../../packages/calculator/src/index.ts"],
+      "tradesmans-field-calculator/core": ["../../packages/calculator/src/core.ts"]
+    }
+  },
+  "include": ["src", "vite.config.ts"]
+}

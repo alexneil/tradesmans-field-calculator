@@ -1,0 +1,9 @@
+{
+  "packages": {
+    "packages/calculator": {
+      "release-type": "node",
+      "package-name": "tradesmans-field-calculator",
+      "changelog-path": "CHANGELOG.md"
+    }
+  }
+}
