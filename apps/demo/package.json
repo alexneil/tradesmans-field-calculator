@@ -11,9 +11,9 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
-    "tradesmans-field-calculator": "0.1.0",
     "react": "^19.2.3",
-    "react-dom": "^19.2.3"
+    "react-dom": "^19.2.3",
+    "tradesmans-field-calculator": "*"
   },
   "devDependencies": {
     "@playwright/test": "^1.58.2",
