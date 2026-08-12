@@ -16,10 +16,11 @@
     "test:e2e": "npm run test:e2e --workspace @tfc/demo",
     "test:consumer": "node scripts/test-packed-consumer.mjs",
     "audit:references": "node scripts/audit-references.mjs",
+    "audit:styles": "node scripts/audit-theme-css.mjs",
     "audit:package": "node scripts/audit-package.mjs",
     "audit:licenses": "node scripts/audit-licenses.mjs",
     "audit:dependencies": "npm audit --omit=dev --audit-level=high",
-    "check": "npm run audit:references && npm run lint && npm run typecheck && npm test && npm run build && npm run audit:package && npm run audit:licenses"
+    "check": "npm run audit:references && npm run audit:styles && npm run lint && npm run typecheck && npm test && npm run build && npm run audit:package && npm run audit:licenses"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

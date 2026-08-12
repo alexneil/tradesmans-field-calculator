@@ -59,6 +59,16 @@ describe("FieldCalculator", () => {
 });
 
 describe("FloatingFieldCalculator", () => {
+  it("renders every package icon with the themeable Lucide selector", () => {
+    const { container } = render(<FloatingFieldCalculator defaultOpen />);
+    const calculator = screen.getByRole("region", { name: "Tradesman’s Field Calculator" });
+    const close = screen.getByRole("button", { name: "Close field calculator" });
+
+    expect(calculator.querySelector("svg.lucide")).toBeInTheDocument();
+    expect(container.querySelector(".tfc-floating-trigger svg.lucide")).toBeInTheDocument();
+    expect(close.querySelector("svg.lucide")).toBeInTheDocument();
+  });
+
   it("generates unique IDs alongside an embedded calculator", () => {
     render(
       <>
