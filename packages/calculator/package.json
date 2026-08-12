@@ -1,6 +1,6 @@
 {
   "name": "tradesmans-field-calculator",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A unit-aware field calculator for React applications.",
   "license": "MIT",
   "author": "Alex Neil",
@@ -21,7 +21,9 @@
     "react"
   ],
   "type": "module",
-  "sideEffects": ["./dist/styles.css"],
+  "sideEffects": [
+    "./dist/styles.css"
+  ],
   "files": [
     "dist",
     "README.md",
