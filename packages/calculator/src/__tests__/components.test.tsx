@@ -29,13 +29,23 @@ describe("FieldCalculator", () => {
     expect(container.querySelector(".tfc-display__value")).toHaveTextContent("14");
   });
 
-  it("keeps Enter as native activation for a focused keypad button", async () => {
+  it("evaluates when Enter follows keypad-button input", async () => {
     const user = userEvent.setup();
     const { container } = render(<FieldCalculator />);
-    const seven = screen.getByRole("button", { name: "7" });
-    seven.focus();
+    await user.click(screen.getByRole("button", { name: "2" }));
+    await user.click(screen.getByRole("button", { name: "Add" }));
+    await user.click(screen.getByRole("button", { name: "3" }));
     await user.keyboard("{Enter}");
-    expect(container.querySelector(".tfc-display__value")).toHaveTextContent("7");
+    expect(container.querySelector(".tfc-display__value")).toHaveTextContent("5");
+  });
+
+  it("keeps Enter as native activation for non-keypad buttons", async () => {
+    const user = userEvent.setup();
+    render(<FieldCalculator />);
+    const triangle = screen.getByRole("tab", { name: "Triangle" });
+    triangle.focus();
+    await user.keyboard("{Enter}");
+    expect(triangle).toHaveAttribute("data-state", "active");
   });
 
   it("reports calculation errors in an accessible alert", async () => {
@@ -88,6 +98,25 @@ describe("FloatingFieldCalculator", () => {
     await user.click(screen.getByRole("button", { name: "Close field calculator" }));
     await user.click(screen.getByRole("button", { name: "Open field calculator" }));
     expect(container.ownerDocument.querySelector(".tfc-display__value")).toHaveTextContent("7");
+  });
+
+  it("accepts keyboard input immediately after opening", async () => {
+    const user = userEvent.setup();
+    const { container } = render(<FloatingFieldCalculator />);
+    await user.click(screen.getByRole("button", { name: "Open field calculator" }));
+    expect(screen.getByRole("button", { name: "Close field calculator" })).toHaveFocus();
+    await user.keyboard("7");
+    expect(container.ownerDocument.querySelector(".tfc-display__value")).toHaveTextContent("7");
+  });
+
+  it("keeps Enter as native activation for the focused close button", async () => {
+    const user = userEvent.setup();
+    render(<FloatingFieldCalculator />);
+    await user.click(screen.getByRole("button", { name: "Open field calculator" }));
+    const close = screen.getByRole("button", { name: "Close field calculator" });
+    expect(close).toHaveFocus();
+    await user.keyboard("{Enter}");
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
   it("reports controlled open changes", async () => {
